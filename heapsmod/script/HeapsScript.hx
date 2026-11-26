@@ -6,6 +6,7 @@ import hxscript.error.Sink;
 import hxscript.types.ScriptedClass;
 import hxscript.Config;
 import hxscript.Environment;
+import hxscript.Module;
 
 using Lambda;
 using StringTools;
@@ -49,7 +50,9 @@ class HeapsScript
 
 				if (!HeapsMod.config.scriptExts.contains(file.entry.extension)) continue;
 
-				world.addModule(new HeapsModule(file.entry));
+				world.addModule(new Module(file.toText(), file.name, [], file.entry.path));
+
+				HeapsMod.error(INFO, SCRIPT_INIT, 'Initialized script ${file.name}');
 			}
 		}
 
