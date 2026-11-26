@@ -129,16 +129,12 @@ class HeapsScript
 	{
 		if (!HeapsMod.initialized || cls == null) return null;
 
-		return try
-		{
-			cls.typeCreateInstance(args);
-		}
+		try
+			return cls.typeCreateInstance(args)
 		catch (e)
-		{
 			HeapsMod.error(ERROR, SCRIPT_ERROR, e.message);
 
-			null;
-		}
+		return null;
 	}
 
 	/**
