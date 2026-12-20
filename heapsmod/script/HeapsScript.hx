@@ -81,12 +81,8 @@ class HeapsScript
 				var cls:ScriptedClass = cast type;
 				var native:Dynamic = try cls.instanceClass catch (e) null;
 
-				while (native != null)
-				{
+				while (native != null && native != base)
 					native = Type.getSuperClass(native);
-
-					if (native == null || native == base) break;
-				}
 
 				if (native != base) continue;
 
