@@ -1,0 +1,30 @@
+{
+  "dependencies": [
+    {
+      "name": "heaps",
+      "type": "git",
+      "ref": "master",
+      "url": "https://github.com/HeapsIO/heaps"
+    },
+    {
+      "name": "hashlink",
+      "type": "haxelib",
+      "version": "1.16.0"
+    },
+    {
+      "name": "hlsdl",
+      "type": "haxelib",
+      "version": "1.16.0"
+    },
+    {
+      "name": "format",
+      "type": "haxelib",
+      "version": "3.8.0"
+    },
+    {
+      "name": "heapsmod",
+      "type": "dev",
+      "path": "../"
+    }
+  ]
+}

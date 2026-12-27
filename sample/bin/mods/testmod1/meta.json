@@ -1,0 +1,10 @@
+{
+    "title": "Test Mod 1",
+    "description": "Insert mod description",
+    "id": "testmod1",
+    "version": 1,
+    "apiVersion": 1,
+    "dependencies": {
+        "testmod2": 2
+    }
+}
