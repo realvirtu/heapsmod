@@ -1,7 +1,7 @@
 package heapsmod.script;
 
 #if hxscript
-import hxd.Res;
+import haxe.io.Path;
 import hxscript.error.Sink;
 import hxscript.types.ScriptedClass;
 import hxscript.Config;
@@ -37,26 +37,16 @@ class HeapsScript
 
 		Sink.listen(e -> HeapsMod.error(ERROR, SCRIPT_ERROR, e.message));
 
-		function loadPath(path:String)
+		for (file in HeapsModFS.instance.dirRecursive('.'))
 		{
-			for (file in Res.loader.dir(path))
-			{
-				if (file.entry.isDirectory)
-				{
-					loadPath(file.entry.path);
+			var path:String = Path.normalize(file.path);
 
-					continue;
-				}
+			if (!HeapsMod.config.scriptExts.contains(file.extension)) continue;
 
-				if (!HeapsMod.config.scriptExts.contains(file.entry.extension)) continue;
+			world.addModule(new Module(file.getText(), path, [], path));
 
-				world.addModule(new Module(file.toText(), file.entry.path, [], file.entry.path));
-
-				HeapsMod.error(INFO, SCRIPT_INIT, 'Initialized script ${file.entry.path}');
-			}
+			HeapsMod.error(INFO, SCRIPT_INIT, 'Initialized script $path');
 		}
-
-		loadPath('');
 
 		world.start();
 	}

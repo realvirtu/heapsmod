@@ -1,5 +1,6 @@
 package heapsmod;
 
+import haxe.io.Path;
 import heapsmod.format.ParseFormat;
 import hxd.fs.FileEntry;
 import hxd.fs.FileSystem;
@@ -40,6 +41,28 @@ class HeapsModFS extends MultiFileSystem
 		super([baseFS]);
 	}
 
+	/**
+	 * Same as `dir`, but checks subdirectories.
+	 */
+	public function dirRecursive(path:String):Array<FileEntry>
+	{
+		var result:Array<FileEntry> = [];
+
+		for (entry in dir(path))
+		{
+			if (entry.isDirectory)
+			{
+				result = result.concat(dirRecursive(entry.path));
+
+				continue;
+			}
+
+			result.push(entry);
+		}
+
+		return result;
+	}
+
 	override function get(path:String):FileEntry
 	{
 		return ParseFormat.parse(path, super.get(path));
@@ -55,7 +78,7 @@ class HeapsModFS extends MultiFileSystem
 
 			for (entry in entries)
 			{
-				if (result.exists(file -> return file.path == entry.path)) continue;
+				if (result.exists(file -> return Path.normalize(file.path) == Path.normalize(entry.path) && file.isDirectory == entry.isDirectory)) continue;
 
 				result.push(entry);
 			}
