@@ -5,13 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.0] - 2027-XX-XX
+## [Unreleased]
 
 ### Added
 
 - A parse format system allowing text files to be combined without fully overriding them.
 - A function for reloading the modding system.
 - A sample project.
+
+### Fixed
+
+- Unmodified script files now load properly for embedded filesystems.
 
 ### Removed
 
