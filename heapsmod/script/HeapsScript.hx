@@ -50,9 +50,9 @@ class HeapsScript
 
 				if (!HeapsMod.config.scriptExts.contains(file.entry.extension)) continue;
 
-				world.addModule(new Module(file.toText(), file.name, [], file.entry.path));
+				world.addModule(new Module(file.toText(), file.entry.path, [], file.entry.path));
 
-				HeapsMod.error(INFO, SCRIPT_INIT, 'Initialized script ${file.name}');
+				HeapsMod.error(INFO, SCRIPT_INIT, 'Initialized script ${file.entry.path}');
 			}
 		}
 
